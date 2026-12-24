@@ -2,6 +2,8 @@
 
 People ask for help inside the panel, and your team answers there, without a second program.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![A conversation about a server, as the person sees it](art/page.webp)
 
 ## What you get
@@ -309,11 +311,14 @@ Switching it off keeps everything for later.
 
 Tests: `tests/units.php`, `tests/desk.php`, `tests/panel.php` and, with Zrzur Bot there, `tests/zrzur.php` run inside a test panel with a real node (`php tests/panel.php`). They make people of their own, `panel.php` an egg and servers too, and delete them again. `zrzur.php` takes all of it back at once and sends nothing. Not on a panel people use: it runs the cleaner with other limits for a moment.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
