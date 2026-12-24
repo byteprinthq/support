@@ -1,0 +1,27 @@
+{
+  "id": "support",
+  "name": "Support",
+  "version": "1.1.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "People ask for help inside the panel, and your team answers there, without a second program.",
+  "keywords": ["support", "tickets", "help", "helpdesk"],
+  "provider": "Support\\SupportProvider",
+  "autoload": { "Support\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "supp",
+    "screens": [
+      { "id": "mine", "area": "account", "path": "support", "nav": { "label": "Support", "icon": "life-buoy", "order": 40 } },
+      { "id": "one", "area": "account", "path": "support/$request" },
+      { "id": "inbox", "area": "account", "path": "support-inbox", "when": { "runtime": true }, "nav": { "label": "Support inbox", "icon": "inbox", "order": 41 } },
+      { "id": "case", "area": "account", "path": "support-inbox/$request", "when": { "runtime": true } },
+      { "id": "server", "area": "server", "path": "support", "permission": ["ext.support.use"], "when": { "runtime": true }, "nav": { "label": "Support", "icon": "life-buoy", "order": 60 } },
+      { "id": "server-one", "area": "server", "path": "support/$request", "permission": ["ext.support.use"], "when": { "runtime": true } },
+      { "id": "admin", "area": "admin", "path": "support", "nav": { "label": "Support", "icon": "life-buoy", "order": 46 } }
+    ]
+  }
+}

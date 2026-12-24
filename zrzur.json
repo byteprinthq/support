@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "handler": "Support\\ZrzurActions",
+  "actions": ["solve", "open", "take", "answer"],
+  "kinds": [
+    { "id": "ticket_answered", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_waiting", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_solved", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_for_team", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_for_team_more", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_assigned", "group": "support", "for": ["person"], "on": true, "mail": false },
+    { "id": "ticket_team_late", "group": "support", "for": ["person"], "on": true, "mail": true },
+    { "id": "ticket_new", "group": "support", "for": ["event"], "on": false, "mail": false },
+    { "id": "ticket_message", "group": "support", "for": ["event"], "on": false, "mail": false },
+    { "id": "ticket_late", "group": "support", "for": ["event"], "on": false, "mail": false }
+  ]
+}
