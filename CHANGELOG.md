@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Clicks in other extensions no longer use up the number of requests allowed here
+- Each tab of the settings, and each folder and file of a server you look into, has its own address: the browser's back button goes one step back instead of leaving the page.
+- Every page of the panel starts faster: the addresses of Support are only read when somebody asks for them
+- Tidying up only starts a program when there is something to tidy
+
 ## 1.1.0
 
 - The inbox shows list, conversation and facts beside each other; on a phone one after the other

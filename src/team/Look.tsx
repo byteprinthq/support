@@ -6,6 +6,7 @@ import { type Folder, get, pathOf, type Seen } from '../api';
 import { FactsView } from '../FactsView';
 import { Pending, Tabs } from '../parts';
 import { bytes, useWords } from '../words';
+import { useAddress, useStep } from '../step';
 
 /** The look into the server the person allowed. Nothing can be changed here. */
 export function Look({ id }: { id: string }) {
@@ -49,8 +50,9 @@ export function Look({ id }: { id: string }) {
 
 function Files({ id }: { id: string }) {
     const { t, locale } = useWords();
-    const [path, setPath] = useState('');
-    const [file, setFile] = useState<string | null>(null);
+    // Folders and files are steps of the browser.
+    const [path, setPath] = useAddress('folder');
+    const [file, setFile] = useStep<string | null>(null, (one) => one ?? '', (name) => name, 'file');
     const folder = useQuery({ queryKey: ['support', 'folder', id, path], queryFn: () => get<Folder>(`${pathOf(id, true)}/folder`, { path }), retry: false, gcTime: 0 });
     const text = useQuery({ queryKey: ['support', 'file', id, file], queryFn: () => get<{ text: string; hidden: number }>(`${pathOf(id, true)}/file`, { path: file }), enabled: file !== null, retry: false, gcTime: 0 });
     const up = path.split('/').slice(0, -1).join('/');

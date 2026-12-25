@@ -5,6 +5,7 @@ import type { FileRules } from '../api';
 import { Row } from '../parts';
 import { useWords } from '../words';
 import { base, fields, type Options, type Setup, setupQuery } from './api';
+import { sure } from '../step';
 
 type Whole = 'max_open' | 'max_new_day' | 'max_messages_hour' | 'silent_days' | 'remind_days' | 'target_hours' | 'keep_days' | 'access_hours' | 'console_lines';
 type Yes = 'mail' | 'mail_team' | 'mail_title' | 'rating' | 'names' | 'own_delete' | 'access';
@@ -15,7 +16,7 @@ export function Settings({ setup, dirty, onDirty }: { setup: Setup; dirty: boole
     const [now, setNow] = useState<Options>(setup.options);
     const [wrong, setWrong] = useState<Record<string, string>>({});
     const [busy, setBusy] = useState(false);
-    useNavigationBlocker(dirty, { message: t('leave') });
+    useNavigationBlocker(dirty, { confirm: sure(t('leave')) });
     useEffect(() => {
         if (Object.keys(wrong).length) document.querySelector('.supp-settings .supp-wrong')?.scrollIntoView({ block: 'center' });
     }, [wrong]);

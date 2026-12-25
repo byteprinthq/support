@@ -1,6 +1,6 @@
 import { Card, PageContentBlock, PageHeading, usePanelNavigate, Button } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pending, Tabs } from '../parts';
 import { useWords } from '../words';
 import { setupQuery } from './api';
@@ -10,21 +10,20 @@ import { Privacy } from './Privacy';
 import { Settings } from './Settings';
 import { Start } from './Start';
 import { Subjects } from './Subjects';
+import { useAddress } from '../step';
 
-type Part = 'subjects' | 'articles' | 'members' | 'settings' | 'privacy';
+const parts = ['subjects', 'articles', 'members', 'settings', 'privacy'] as const;
 
 export default function Admin() {
     const words = useWords();
     const { t, dir } = words;
     const go = usePanelNavigate();
     const { data, error, refetch } = useQuery(setupQuery);
-    const [part, setPart] = useState<Part>('subjects');
+    const [asked, change] = useAddress('tab');
+    const part = parts.find((one) => one === asked) ?? 'subjects';
     const [dirty, setDirty] = useState(false);
-    const change = (to: Part) => {
-        if (dirty && part === 'settings' && !window.confirm(t('leave'))) return;
-        setDirty(false);
-        setPart(to);
-    };
+    // The settings ask before they are left with changes. After that nothing is unsaved any more.
+    useEffect(() => setDirty(false), [part]);
     return (
         <PageContentBlock title={t('title') || 'Support'} className='supp-page'>
             <div dir={dir}>
@@ -41,7 +40,7 @@ export default function Admin() {
                     </Card>
                 ) : (
                     <div className='supp-stack'>
-                        <Tabs label={t('admin.parts')} value={part} onChange={change} choices={(['subjects', 'articles', 'members', 'settings', 'privacy'] as const).map((one) => ({ value: one, label: t(`admin.${one}`) }))} />
+                        <Tabs label={t('admin.parts')} value={part} onChange={change} choices={parts.map((one) => ({ value: one, label: t(`admin.${one}`) }))} />
                         {(part === 'subjects' || part === 'articles') && <Start setup={data} />}
                         {part === 'subjects' && <Subjects setup={data} />}
                         {part === 'articles' && <Articles setup={data} />}

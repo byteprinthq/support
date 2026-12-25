@@ -33,11 +33,14 @@ final class SupportProvider extends ExtensionProvider
             'use' => (string) trans('ext-support::rights.use'),
             'access' => (string) trans('ext-support::rights.access'),
         ]);
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), ServerController::known(...));
         $this->registerCommands([TidyCommand::class]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('support:tidy')->everyFiveMinutes()->withoutOverlapping(15)->runInBackground());
+        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('support:tidy')->everyFiveMinutes()->when(TidyCommand::waits(...))->withoutOverlapping(15)->runInBackground());
 
         User::deleted(fn (User $user) => rescue(fn () => Privacy::forget($user->id)));
         // Whoever leaves a server loses what they were let into because of it, for good, and what they allowed there ends.

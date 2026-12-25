@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Pterodactyl\Models\Server;
 use Support\Models\File;
 use Support\Models\Ticket;
+use Throwable;
 
 /** What has to happen without anybody doing it. */
 final class TidyCommand extends Command
@@ -17,6 +18,17 @@ final class TidyCommand extends Command
     protected $signature = 'support:tidy';
 
     protected $description = 'Ends looks into servers that ran out, solves requests nobody answered any more, and removes old ones.';
+
+    /** Asked by the scheduler before it starts anything. Once an hour it runs in any case, for files that belong to no request. */
+    public static function waits(): bool
+    {
+        try {
+            return now()->minute === 0 || Ticket::query()->exists();
+        } catch (Throwable) {
+            // The tables are not there yet, or not any more.
+            return false;
+        }
+    }
 
     public function handle(): int
     {

@@ -9,12 +9,12 @@ use Support\TeamController;
 Route::controller(PersonController::class)->middleware(Language::class)->group(function (): void {
     Route::get('/', 'start');
     Route::get('/words/{language}', 'words')->where('language', '[A-Za-z_-]{2,12}');
-    Route::get('/export', 'export')->middleware('throttle:6,10');
+    Route::get('/export', 'export')->middleware('throttle:6,10,support-export');
     Route::put('/mail', 'mail');
-    Route::post('/facts', 'facts')->middleware('throttle:20,1');
-    Route::get('/help', 'help')->middleware('throttle:60,1');
+    Route::post('/facts', 'facts')->middleware('throttle:20,1,support-facts');
+    Route::get('/help', 'help')->middleware('throttle:60,1,support-help');
     Route::get('/help/{article}', 'article')->whereNumber('article');
-    Route::post('/help/{article}/helped', 'helped')->whereNumber('article')->middleware('throttle:20,10');
+    Route::post('/help/{article}/helped', 'helped')->whereNumber('article')->middleware('throttle:20,10,support-helped');
     Route::get('/files/{file}', 'file')->whereUuid('file');
     Route::get('/requests', 'index');
     Route::post('/requests', 'store');
