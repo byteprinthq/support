@@ -40,7 +40,11 @@ final class SupportProvider extends ExtensionProvider
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), ServerController::known(...));
         $this->registerCommands([TidyCommand::class]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('support:tidy')->everyFiveMinutes()->when(TidyCommand::waits(...))->withoutOverlapping(15)->runInBackground());
+        $this->registerSchedule(function (Schedule $schedule): void {
+            // Inside the schedule, a piece at a time: a command would start the whole panel twice. Without a request nothing runs.
+            $schedule->call(TidyCommand::now(...))->everyFiveMinutes()->name('support:tidy')->withoutOverlapping(15)->when(TidyCommand::waits(...));
+            $schedule->call(TidyCommand::files(...))->hourlyAt(23)->name('support:files')->withoutOverlapping(30)->when(TidyCommand::stores(...));
+        });
 
         User::deleted(fn (User $user) => rescue(fn () => Privacy::forget($user->id)));
         // Whoever leaves a server loses what they were let into because of it, for good, and what they allowed there ends.

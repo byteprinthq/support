@@ -10,16 +10,16 @@
     --supp-red: color-mix(in oklab, var(--destructive) 46%, var(--foreground));
 }
 .supp-page,
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog, .supp-new) {
+:is([role='dialog'], [role='alertdialog'])[data-support] {
     --muted-foreground: var(--supp-quiet);
 }
 /* Words as they are written: the panel sets its buttons, labels and card titles in capitals. */
-:is(.supp-page, :is([role='dialog'], [role='alertdialog']):has(.supp-dialog, .supp-new)) :is(button, a, label, h1, h2, h3, legend, [data-part], [role='heading']) {
+:is(.supp-page, :is([role='dialog'], [role='alertdialog'])[data-support]) :is(button, a, label, h1, h2, h3, legend, [data-part], [role='heading']) {
     text-transform: none !important;
     letter-spacing: normal !important;
 }
 /* The close sign stands by itself, without a tile. */
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog, .supp-new) [data-part='close'] button {
+:is([role='dialog'], [role='alertdialog'])[data-support] [data-part='close'] button {
     min-width: 40px;
     min-height: 40px;
     border-color: transparent !important;
@@ -28,28 +28,28 @@
     color: var(--muted-foreground);
     transition: color 140ms;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog, .supp-new) [data-part='close'] button:hover {
+:is([role='dialog'], [role='alertdialog'])[data-support] [data-part='close'] button:hover {
     color: var(--foreground);
 }
 /* The dialogs of the panel only know left to right. */
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) :is([data-part='body'], [data-part='footer']) {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] :is([data-part='body'], [data-part='footer']) {
     direction: rtl;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) :is([data-part='content'], [data-part='header'], [data-part='heading'], [data-part='title'], label) {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] :is([data-part='content'], [data-part='header'], [data-part='heading'], [data-part='title'], label) {
     text-align: right;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) [data-part='title'] {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] [data-part='title'] {
     padding-right: 0;
     padding-left: 24px;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) [data-part='close'] {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] [data-part='close'] {
     right: auto;
     left: 12px;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) [data-part='footer'] {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] [data-part='footer'] {
     gap: 12px;
 }
-:is([role='dialog'], [role='alertdialog']):has(.supp-dialog[dir='rtl'], .supp-new[dir='rtl']) [data-part='footer'] > * {
+:is([role='dialog'], [role='alertdialog'])[data-support][data-support='rtl'] [data-part='footer'] > * {
     margin: 0;
 }
 .supp-new[dir='rtl'],

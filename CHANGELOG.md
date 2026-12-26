@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- The panel reacts quicker: the look of the dialogs no longer makes the browser go over the whole page again after every small change on it
+- Quieter in the background: nothing runs on the schedule while there is no request, and the tidying no longer starts two more programs. Much work at once is done a piece at a time
+- Files left by an upload that broke off are looked for once an hour instead of every five minutes
+
 ## 1.1.1
 
 - Clicks in other extensions no longer use up the number of requests allowed here

@@ -7,6 +7,7 @@ import { Attach, Chosen, useFiles } from './Files';
 import { Fitting } from './Help';
 import { Row } from './parts';
 import { refusal, useWords } from './words';
+import { mark } from './mark';
 
 interface Draft {
     subject: number | null;
@@ -86,6 +87,7 @@ export function New({ start, server, onClose, onDone }: { start: Start; server?:
     return (
         <Dialog open onClose={() => (busy ? undefined : files.files.length > 0 && !leaving ? setLeaving(true) : onClose())} title={t('new')} preventExternalClose={touched}>
             <form
+                ref={mark}
                 id={field}
                 dir={dir}
                 className='supp-new'

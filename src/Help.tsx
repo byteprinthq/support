@@ -5,6 +5,7 @@ import { type Article, get, tell } from './api';
 import { Markdown } from './markdown';
 import { Pending } from './parts';
 import { useWords } from './words';
+import { mark } from './mark';
 
 const path = (q?: string, subject?: number | null) => `/help${q !== undefined || subject ? `?${new URLSearchParams({ ...(q === undefined ? {} : { q: q.slice(0, 500) }), ...(subject ? { subject: String(subject) } : {}) }).toString()}` : ''}`;
 const useHelp = (q: string | undefined, subject: number | null, enabled: boolean) => useQuery({ queryKey: ['support', 'help', q ?? null, subject], queryFn: async () => (await get<{ articles: Article[] }>(path(q, subject))).articles, staleTime: 300_000, enabled, retry: false });
@@ -104,7 +105,7 @@ function Read({ article, onClose, onHelped }: { article: Article; onClose: () =>
     const { data, error, refetch } = useQuery({ queryKey: ['support', 'article', article.id], queryFn: () => get<Article>(`/help/${article.id}`), staleTime: 300_000 });
     return (
         <Dialog open onClose={onClose} title={article.title}>
-            <div dir={dir} className='supp-dialog supp-text'>
+            <div ref={mark} dir={dir} className='supp-dialog supp-text'>
                 {data ? <Markdown text={data.text ?? ''} /> : <Pending error={error} again={() => void refetch()} />}
             </div>
             {data && (

@@ -9,6 +9,7 @@ import { Messages } from './Messages';
 import { Away } from './New';
 import { Pending, Row, StateOf } from './parts';
 import { exactly, span, status, useWords } from './words';
+import { mark } from './mark';
 
 export const AccountOne = () => <One />;
 export const ServerOne = () => <One server />;
@@ -314,7 +315,7 @@ function Give({ most, name, busy, onClose, onGive }: { most: number; name: strin
     const say = (count: number) => new Intl.NumberFormat(locale, { style: 'unit', unit: count % 24 === 0 ? 'day' : 'hour', unitDisplay: 'long' }).format(count % 24 === 0 ? count / 24 : count);
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t('access.ask', { name })}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 <p>{t('access.what')}</p>
                 <ul className='supp-bullets'>
                     <li>{t('access.can')}</li>
@@ -345,7 +346,7 @@ function People({ talk, busy, onClose, onSave }: { talk: Talk; busy: boolean; on
     const now = chosen ?? data?.filter((one) => one.in).map((one) => one.id) ?? [];
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t('people.change')} description={t('people.text')}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 {!data ? (
                     <Pending error={error} again={() => void refetch()} />
                 ) : data.length === 0 ? (
@@ -382,7 +383,7 @@ function Send({ server, busy, onClose, onSend }: { server: string; busy: boolean
     const [agreed, setAgreed] = useState<Agreed | null>(null);
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t('facts.add')} description={t('facts.add_help')}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 <AddFacts server={server} onChange={setAgreed} />
             </div>
             <Dialog.Footer>
@@ -414,7 +415,7 @@ export function Delete({ id, team = false, onClose, onGone }: { id: string; team
     };
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t('delete.ask')}>
-            <p dir={dir} className='supp-dialog'>{t('delete.text')}</p>
+            <p ref={mark} dir={dir} className='supp-dialog'>{t('delete.text')}</p>
             <Dialog.Footer>
                 <Button.Text disabled={busy} onClick={onClose}>
                     {t('cancel')}
