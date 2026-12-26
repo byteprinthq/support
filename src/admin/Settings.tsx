@@ -6,6 +6,7 @@ import { Row } from '../parts';
 import { useWords } from '../words';
 import { base, fields, type Options, type Setup, setupQuery } from './api';
 import { sure } from '../step';
+import { mark } from '../mark';
 
 type Whole = 'max_open' | 'max_new_day' | 'max_messages_hour' | 'silent_days' | 'remind_days' | 'target_hours' | 'keep_days' | 'access_hours' | 'console_lines';
 type Yes = 'mail' | 'mail_team' | 'mail_title' | 'rating' | 'names' | 'own_delete' | 'access';
@@ -63,7 +64,7 @@ export function Settings({ setup, dirty, onDirty }: { setup: Setup; dirty: boole
             }}
         >
             <Card title={t('set.people')}>
-                <div className='supp-new'>
+                <div ref={mark} className='supp-new'>
                     <Row id='supp-welcome' label={t('set.welcome')} help={t('set.welcome_help')} optional error={wrong.welcome}>
                         <TextArea id='supp-welcome' rows={2} maxLength={500} value={now.welcome} onChange={(event) => set({ welcome: event.currentTarget.value })} />
                     </Row>
@@ -76,10 +77,10 @@ export function Settings({ setup, dirty, onDirty }: { setup: Setup; dirty: boole
                 </div>
             </Card>
             <Card title={t('set.hours')}>
-                <div className='supp-new'>
+                <div ref={mark} className='supp-new'>
                     <Switch checked={now.hours.on} onChange={(on) => setHours({ on })} label={t('set.hours_on')} description={t('set.hours_help')} />
                     {now.hours.on && (
-                        <div className='supp-new supp-in'>
+                        <div ref={mark} className='supp-new supp-in'>
                             <Row id='supp-zone' label={t('set.zone')} error={wrong['hours.zone']}>
                                 <Select id='supp-zone' value={now.hours.zone} searchPlaceholder={t('search')} emptyMessage={t('nothing')} onChange={(zone) => setHours({ zone: String(zone) })} options={setup.zones.map((one) => ({ value: one, label: one.replaceAll('_', ' ') }))} />
                             </Row>
@@ -115,10 +116,10 @@ export function Settings({ setup, dirty, onDirty }: { setup: Setup; dirty: boole
                 </div>
             </Card>
             <Card title={t('set.files')}>
-                <div className='supp-new'>
+                <div ref={mark} className='supp-new'>
                     <Switch checked={now.files.on} onChange={(on) => setFiles({ on })} label={t('set.files_on')} description={t('set.files_help')} />
                     {now.files.on && (
-                        <div className='supp-new supp-in'>
+                        <div ref={mark} className='supp-new supp-in'>
                             <div className='supp-parts'>
                                 {(['picture', 'text', 'archive', 'pdf'] as const).map((kind) => (
                                     <label key={kind} htmlFor={`supp-kind-${kind}`} className='supp-check'>
@@ -143,7 +144,7 @@ export function Settings({ setup, dirty, onDirty }: { setup: Setup; dirty: boole
                 </div>
             </Card>
             <Card title={t('set.server')}>
-                <div className='supp-new'>
+                <div ref={mark} className='supp-new'>
                     {yes('access')}
                     <div className='supp-grid'>
                         {now.access && whole('access_hours', 1, 720)}

@@ -6,6 +6,7 @@ import { Markdown } from '../markdown';
 import { Dot, Row, Tabs } from '../parts';
 import { useWords } from '../words';
 import { base, fields, type OwnArticle, type Setup, setupQuery } from './api';
+import { mark } from '../mark';
 
 const languages = { en: 'English', ar: 'العربية', de: 'Deutsch', fr: 'Français', es: 'Español', ru: 'Русский', 'zh-Hans': '中文' };
 
@@ -78,7 +79,7 @@ export function Articles({ setup }: { setup: Setup }) {
             {card && <Edit article={card === 'new' ? null : card} subjects={setup.subjects} onClose={() => setCard(null)} onSaved={() => void again().then(() => setCard(null))} />}
             {gone && (
                 <Dialog.Confirm open title={t('articles.ask', { name: gone.title })} confirm={t('remove')} pending={busy} onClose={() => setGone(null)} onConfirmed={() => void run(() => http.delete(`${base}/articles/${gone.id}`))}>
-                    <span className='supp-dialog'>{t('articles.ask_text')}</span>
+                    <span ref={mark} className='supp-dialog'>{t('articles.ask_text')}</span>
                 </Dialog.Confirm>
             )}
         </Card>
@@ -108,7 +109,7 @@ function Edit({ article, subjects, onClose, onSaved }: { article: OwnArticle | n
     };
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t(article ? 'articles.change' : 'articles.new')} preventExternalClose>
-            <form
+            <form ref={mark}
                 id={field}
                 dir={dir}
                 className='supp-new'

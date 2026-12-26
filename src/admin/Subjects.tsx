@@ -6,6 +6,7 @@ import type { Question } from '../api';
 import { Dot, Row } from '../parts';
 import { useWords } from '../words';
 import { base, fields, type OwnSubject as Subject, type Setup, setupQuery } from './api';
+import { mark } from '../mark';
 
 export function Subjects({ setup }: { setup: Setup }) {
     const { subjects } = setup;
@@ -77,7 +78,7 @@ export function Subjects({ setup }: { setup: Setup }) {
             {card && <Edit team={setup.team} subject={card === 'new' ? null : card} onClose={() => setCard(null)} onSaved={() => void again().then(() => setCard(null))} />}
             {gone && (
                 <Dialog.Confirm open title={t('subjects.ask', { name: gone.name })} confirm={t('remove')} pending={busy} onClose={() => setGone(null)} onConfirmed={() => void run(() => http.delete(`${base}/subjects/${gone.id}`)).then(() => setGone(null))}>
-                    <span className='supp-dialog'>{t('subjects.ask_text')}</span>
+                    <span ref={mark} className='supp-dialog'>{t('subjects.ask_text')}</span>
                 </Dialog.Confirm>
             )}
         </Card>
@@ -128,7 +129,7 @@ function Edit({ team, subject, onClose, onSaved }: { team: Setup['team']; subjec
     const optionsWrong = (at: number) => Object.entries(wrong).find(([one]) => one.startsWith(`questions.${at}.options`))?.[1];
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t(subject ? 'subjects.change' : 'subjects.new')} preventExternalClose>
-            <form
+            <form ref={mark}
                 id={field}
                 dir={dir}
                 className='supp-new'

@@ -5,6 +5,7 @@ import { base, toolsQuery } from '../api';
 import type { Ready } from '../Composer';
 import { Row } from '../parts';
 import { useWords } from '../words';
+import { mark } from '../mark';
 
 /** Ready answers. Everybody in the team uses them, whoever may manage changes them. */
 export function Replies({ replies, manage, onClose }: { replies: Ready[]; manage: boolean; onClose: () => void }) {
@@ -35,7 +36,7 @@ export function Replies({ replies, manage, onClose }: { replies: Ready[]; manage
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t(one ? (one.id ? 'replies.change' : 'replies.new') : 'ready')} description={one ? undefined : t('replies.text')} preventExternalClose={one !== null}>
             {one ? (
-                <form
+                <form ref={mark}
                     id={field}
                     dir={dir}
                     className='supp-new supp-in'
@@ -52,9 +53,9 @@ export function Replies({ replies, manage, onClose }: { replies: Ready[]; manage
                     </Row>
                 </form>
             ) : replies.length === 0 ? (
-                <p dir={dir} className='supp-dialog'>{t(manage ? 'replies.none' : 'replies.none_yet')}</p>
+                <p ref={mark} dir={dir} className='supp-dialog'>{t(manage ? 'replies.none' : 'replies.none_yet')}</p>
             ) : (
-                <ul dir={dir} className='supp-dialog supp-rows'>
+                <ul ref={mark} dir={dir} className='supp-dialog supp-rows'>
                     {replies.map((some) => (
                         <li key={some.id}>
                             <div className='supp-row-main'>

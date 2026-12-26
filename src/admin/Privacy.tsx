@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useWords } from '../words';
 import { base, type Found } from './api';
 import { Find } from './Find';
+import { mark } from '../mark';
 
 /** Somebody asks what is kept about them, or wants it gone. */
 export function Privacy() {
@@ -60,7 +61,7 @@ export function Privacy() {
             </div>
             {gone && (
                 <Dialog.Confirm open title={t('privacy.ask', { name: gone.name })} confirm={t('privacy.delete')} pending={busy} onClose={() => setGone(null)} onConfirmed={() => void forget(gone)}>
-                    <span className='supp-dialog'>{t('privacy.ask_text')}</span>
+                    <span ref={mark} className='supp-dialog'>{t('privacy.ask_text')}</span>
                 </Dialog.Confirm>
             )}
         </Card>

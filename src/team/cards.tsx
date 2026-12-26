@@ -4,6 +4,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { base, type Filters, type Numbers as All, numbersQuery, startQuery, type Tools, toolsQuery } from '../api';
 import { Pending, Row } from '../parts';
 import { exactly, span, useWords } from '../words';
+import { mark } from '../mark';
 
 /** A card with one form: what is asked, a way out, and one thing to do. */
 function Form({ title, text, action, busy, ready, keep, onClose, onDone, children }: { title: string; text?: string; action: string; busy: boolean; ready: boolean; keep?: boolean; onClose: () => void; onDone: () => void; children: ReactNode }) {
@@ -11,7 +12,7 @@ function Form({ title, text, action, busy, ready, keep, onClose, onDone, childre
     const id = useId();
     return (
         <Dialog open onClose={() => !busy && onClose()} title={title} description={text} preventExternalClose={keep}>
-            <form
+            <form ref={mark}
                 id={id}
                 dir={dir}
                 className='supp-new'
@@ -106,7 +107,7 @@ export function Notify({ mail, field, zrzur, onClose }: { mail: { on: boolean; w
     };
     return (
         <Dialog open onClose={onClose} title={t('notify.title')} description={t(person ? 'notify.text' : 'notify.text_team')}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 {zrzur && (
                     <div className='supp-field'>
                         <strong>{t('notify.zrzur')}</strong>
@@ -128,7 +129,7 @@ export function Numbers({ onClose }: { onClose: () => void }) {
     const { data, error, refetch } = useQuery(numbersQuery);
     return (
         <Dialog open onClose={onClose} title={t('numbers.title')} description={t('numbers.text')}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 {data ? <Told numbers={data} /> : <Pending error={error} again={() => void refetch()} />}
             </div>
         </Dialog>
@@ -228,7 +229,7 @@ export function Keys({ onClose }: { onClose: () => void }) {
     const { t, dir } = useWords();
     return (
         <Dialog open onClose={onClose} title={t('keys.title')}>
-            <dl dir={dir} className='supp-dialog supp-keys'>
+            <dl ref={mark} dir={dir} className='supp-dialog supp-keys'>
                 {keys.map(([key, name]) => (
                     <div key={key}>
                         <dt>

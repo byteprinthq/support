@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useWords } from '../words';
 import { base, type SetName, type Setup } from './api';
+import { mark } from '../mark';
 
 /** Sets to begin with. Shown until there are articles or ready answers of one's own; one look, one press. */
 export function Start({ setup }: { setup: Setup }) {
@@ -40,7 +41,7 @@ export function Start({ setup }: { setup: Setup }) {
             </div>
             {name && set && (
                 <Dialog open onClose={() => !busy && setName(null)} title={t(`begin.${name}`)} description={t('begin.adds')}>
-                    <div dir={dir} className='supp-new'>
+                    <div ref={mark} dir={dir} className='supp-new'>
                         {(['subjects', 'replies', 'articles'] as const).map(
                             (kind) =>
                                 set[kind].length > 0 && (

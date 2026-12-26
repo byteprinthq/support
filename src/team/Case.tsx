@@ -10,6 +10,7 @@ import { Pending, StateOf, Tabs, When } from '../parts';
 import { bytes, exactly, span, status, useWords } from '../words';
 import { Later } from './cards';
 import { Look } from './Look';
+import { mark } from '../mark';
 
 interface Props {
     id: string;
@@ -353,7 +354,7 @@ function Merge({ talk, onClose }: { talk: Talk; onClose: () => void }) {
     };
     return (
         <Dialog open onClose={() => !busy && onClose()} title={t('merge.title')} description={t('merge.text')}>
-            <div dir={dir} className='supp-new'>
+            <div ref={mark} dir={dir} className='supp-new'>
                 {!data ? (
                     <Pending error={error} again={() => void refetch()} />
                 ) : data.length === 0 ? (

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- In 1.1.2 the dialogs of the team and of the admin pages had lost their look: the tile was back behind the close sign, their buttons and labels could stand in capitals, and in Arabic they ran from the left. They look as before again
+
 ## 1.1.2
 
 - The panel reacts quicker: the look of the dialogs no longer makes the browser go over the whole page again after every small change on it

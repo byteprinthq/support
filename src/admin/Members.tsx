@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { useWords } from '../words';
 import { base, type Member } from './api';
 import { Find } from './Find';
+import { mark } from '../mark';
 
 const rights = ['answer', 'assign', 'manage'] as const;
 
@@ -66,7 +67,7 @@ export function Members({ members }: { members: Member[] }) {
                     }}
                     title={one ? one.name : t('members.add')}
                 >
-                    <div dir={dir} className='supp-new'>
+                    <div ref={mark} dir={dir} className='supp-new'>
                         {one ? (
                             <ul className='supp-checks supp-in'>
                                 <li>
@@ -125,7 +126,7 @@ export function Members({ members }: { members: Member[] }) {
             )}
             {gone && (
                 <Dialog.Confirm open title={t('members.ask', { name: gone.name })} confirm={t('remove')} pending={busy} onClose={() => setGone(null)} onConfirmed={() => void run(() => http.delete(`${base}/members/${gone.id}`))}>
-                    <span className='supp-dialog'>{t('members.ask_text')}</span>
+                    <span ref={mark} className='supp-dialog'>{t('members.ask_text')}</span>
                 </Dialog.Confirm>
             )}
         </Card>

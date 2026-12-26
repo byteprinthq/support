@@ -8,6 +8,7 @@ import { exactly, useWords } from '../words';
 import { AnswerMany, KeepView, Keys, Later, Notify, Numbers, TagMany } from './cards';
 import { Case } from './Case';
 import { Replies } from './Replies';
+import { mark } from '../mark';
 
 const plain: Filters = { state: 'open', who: '', subject: null, q: '', sort: 'urgent' };
 /** Kept while the panel is open, so that the way back from a request leads to the same place in the same list. */
@@ -378,7 +379,7 @@ function List({ filters, data, error, again, team, tools, chosen, onFilters, onP
             {card === 'tags' && <TagMany tools={tools} manage={team.manage} busy={busy} onClose={() => setCard(null)} onSave={(add) => void many({ do: 'tags', add })} />}
             {card === 'solve' && (
                 <Dialog.Confirm open title={t('many.solve', { count: picked.length })} confirm={t('solve')} pending={busy} onClose={() => setCard(null)} onConfirmed={() => void many({ do: 'solve' })}>
-                    <span className='supp-dialog'>{t('many.solve_text')}</span>
+                    <span ref={mark} className='supp-dialog'>{t('many.solve_text')}</span>
                 </Dialog.Confirm>
             )}
         </Card>
