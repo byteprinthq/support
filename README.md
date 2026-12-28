@@ -2,7 +2,7 @@
 
 People ask for help inside the panel, and your team answers there, without a second program.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![A conversation about a server, as the person sees it](art/page.webp)
 
@@ -209,15 +209,15 @@ chosen by somebody none of whose servers is allowed, so keep one subject that do
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/support/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/support/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/support
+    blx install https://github.com/bloxent/support
 
 The panel's queue worker and its scheduler (cron) have to run, as Pterodactyl asks for anyway, and e-mails need the panel's mail settings.
 
@@ -308,7 +308,7 @@ Nothing, apart from the e-mails your panel sends and, with Zrzur Bot, the messag
 
 ## Remove it
 
-    byp remove support
+    blx remove support
 
 This deletes all requests, files and tables of the extension. When you switched it off first, the panel does not tell it that it is being removed. Then this stays, and you can delete it by hand: the folder `storage/app/private/support`
 and the tables `support_ticket_tags`, `support_tags`, `support_articles`, `support_views`, `support_replies`, `support_members`, `support_seen`, `support_guests`, `support_files`, `support_messages`, `support_tickets` and `support_subjects`, in this order, and in `migrations` the rows that end in `create_support_tables` and `grow_support_tables`.
@@ -316,13 +316,13 @@ Switching it off keeps everything for later.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 Tests: `tests/units.php`, `tests/desk.php`, `tests/panel.php` and, with Zrzur Bot there, `tests/zrzur.php` run inside a test panel with a real node (`php tests/panel.php`). They make people of their own, `panel.php` an egg and servers too, and delete them again. `zrzur.php` takes all of it back at once and sends nothing. Not on a panel people use: it runs the cleaner with other limits for a moment.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -336,3 +336,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
